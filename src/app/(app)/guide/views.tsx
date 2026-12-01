@@ -30,7 +30,7 @@ async function Refused() {
     <Page>
       <PageHeader title={t("title")} />
       <Card>
-        <CardContent className="pt-6 text-sm">{t("refused")}</CardContent>
+        <CardContent className="text-sm">{t("refused")}</CardContent>
       </Card>
     </Page>
   );
@@ -86,7 +86,7 @@ export async function GuideStart({ version }: { version?: string }) {
         </>
       ) : (
         <Card>
-          <CardContent className="pt-6 text-sm">{t("notPublished")}</CardContent>
+          <CardContent className="text-sm">{t("notPublished")}</CardContent>
         </Card>
       )}
     </Page>
