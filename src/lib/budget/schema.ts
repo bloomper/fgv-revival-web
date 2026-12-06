@@ -17,7 +17,7 @@ export const MAX_AMOUNT_ORE = 1_000_000_000;
 export const MAX_TICKETS = 100_000;
 /** The largest receipt the server takes. */
 export const MAX_RECEIPT_BYTES = 10 * 1024 * 1024;
-export const RECEIPT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/heic", "image/webp"] as const;
+export const RECEIPT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp", "image/gif", "image/heic"] as const;
 
 export const BUDGET_CATEGORY_KINDS = ["INCOME", "COST"] as const;
 export const BUDGET_CATEGORY_ROLES = ["SHOW_TICKETS", "PARTY_TICKETS", "FEES", "VENUE", "PARTY", "HELPERS"] as const;
@@ -130,7 +130,7 @@ export const transactionUpdateSchema = z.object({
 });
 export const transactionReimbursedSchema = budgetTransitionSchema.extend({ reimbursed: z.boolean() });
 
-const RECEIPT_EXTENSIONS = /\.(pdf|jpe?g|png|heic|webp)$/i;
+const RECEIPT_EXTENSIONS = /\.(pdf|jpe?g|png|webp|gif|heic)$/i;
 
 /**
  * Whether a file may be sent as a receipt: one of the types the server takes and at most 10 MB. Browsers often give a
