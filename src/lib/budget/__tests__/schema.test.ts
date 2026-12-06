@@ -192,7 +192,16 @@ describe("budget schemas", () => {
   it("takes receipts the server takes", () => {
     expect(receiptProblem({ type: "application/pdf", size: 1000 })).toBeNull();
     expect(receiptProblem({ type: "", size: 1000, name: "IMG_1.HEIC" })).toBeNull();
-    expect(receiptProblem({ type: "image/svg+xml", size: 10 })).toBe("receiptType");
+    expect(receiptProblem({ type: "image/gif", size: 1000 })).toBeNull();
+    expect(receiptProblem({ type: "image/webp", size: 1000 })).toBeNull();
+    expect(receiptProblem({ type: "", size: 1000, name: "kvitto.GIF" })).toBeNull();
+    expect(receiptProblem({ type: "image/svg+xml", size: 10 })).toBeNull();
+    expect(receiptProblem({ type: "image/tiff", size: 1000 })).toBeNull();
+    expect(receiptProblem({ type: "image/heif", size: 1000 })).toBeNull();
+    expect(receiptProblem({ type: "", size: 1000, name: "skanning.tif" })).toBeNull();
+    expect(receiptProblem({ type: "", size: 1000, name: "kvitto.svg" })).toBeNull();
+    expect(receiptProblem({ type: "text/html", size: 10 })).toBe("receiptType");
+    expect(receiptProblem({ type: "", size: 10, name: "kvitto.html" })).toBe("receiptType");
     expect(receiptProblem({ type: "image/png", size: 10 * 1024 * 1024 + 1 })).toBe("receiptTooLarge");
   });
 });

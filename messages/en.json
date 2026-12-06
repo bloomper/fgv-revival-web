@@ -356,7 +356,7 @@
     "referenceLabelTooLong": "The label may be at most 100 characters.",
     "yearInvalid": "Enter the year with four digits.",
     "receiptTooLarge": "The receipt may be at most 10 MB.",
-    "receiptType": "The receipt must be a PDF or an image (JPEG, PNG, HEIC or WebP).",
+    "receiptType": "The receipt must be a PDF or an image (JPEG, PNG, WebP, GIF, TIFF, HEIC or SVG).",
     "spexDateLabelRequired": "Say what happens, e.g. premiere.",
     "spexDateLabelTooLong": "The text may be at most 100 characters.",
     "phoneInvalid": "Enter a phone number in digits, e.g. 070-123 45 67.",

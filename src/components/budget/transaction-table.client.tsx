@@ -43,7 +43,7 @@ import { useReceiptFeedback } from "@/components/budget/use-receipt-feedback.cli
 import { UrlSwitch } from "@/components/budget/url-switch.client";
 import { cancelTransactionAction, setReimbursedAction } from "@/app/(app)/revivals/[id]/budget/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
-import { RECEIPT_TYPES } from "@/lib/budget/schema";
+import { RECEIPT_ACCEPT } from "@/lib/budget/schema";
 import { formatDate } from "@/utils/format";
 import { cn } from "@/utils/utils";
 
@@ -644,7 +644,7 @@ export function TransactionTable({
           ref={fileInput}
           type="file"
           className="hidden"
-          accept={RECEIPT_TYPES.join(",")}
+          accept={RECEIPT_ACCEPT}
           aria-label={t("Budget.receipt")}
           data-testid="receipt-upload"
           onChange={(change) => {

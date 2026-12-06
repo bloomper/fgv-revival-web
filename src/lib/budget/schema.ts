@@ -17,7 +17,19 @@ export const MAX_AMOUNT_ORE = 1_000_000_000;
 export const MAX_TICKETS = 100_000;
 /** The largest receipt the server takes. */
 export const MAX_RECEIPT_BYTES = 10 * 1024 * 1024;
-export const RECEIPT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/heic", "image/webp"] as const;
+export const RECEIPT_TYPES = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/tiff",
+  "image/heic",
+  "image/heif",
+  "image/svg+xml",
+] as const;
+/** For a file input: the types, and the extensions of those a browser may not know (HEIC above all). */
+export const RECEIPT_ACCEPT = [...RECEIPT_TYPES, ".heic", ".heif", ".tif", ".tiff", ".svg"].join(",");
 
 export const BUDGET_CATEGORY_KINDS = ["INCOME", "COST"] as const;
 export const BUDGET_CATEGORY_ROLES = ["SHOW_TICKETS", "PARTY_TICKETS", "FEES", "VENUE", "PARTY", "HELPERS"] as const;
@@ -130,11 +142,12 @@ export const transactionUpdateSchema = z.object({
 });
 export const transactionReimbursedSchema = budgetTransitionSchema.extend({ reimbursed: z.boolean() });
 
-const RECEIPT_EXTENSIONS = /\.(pdf|jpe?g|png|heic|webp)$/i;
+const RECEIPT_EXTENSIONS = /\.(pdf|jpe?g|png|webp|gif|tiff?|heic|heif|svg)$/i;
 
 /**
  * Whether a file may be sent as a receipt: one of the types the server takes and at most 10 MB. Browsers often give a
- * HEIC photo no type, so the extension decides then. The server sniffs the content as well.
+ * HEIC photo no type, so the extension decides then. The server sniffs the content as well, and refuses an SVG with
+ * script or links to other files.
  */
 export function receiptProblem(file: {
   type: string;

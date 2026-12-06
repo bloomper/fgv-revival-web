@@ -30,7 +30,7 @@ import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { amountInputValue } from "@/lib/budget/amount";
 import {
   MAX_BUDGET_TEXT,
-  RECEIPT_TYPES,
+  RECEIPT_ACCEPT,
   receiptProblem,
   type TransactionValues,
   transactionValuesSchema,
@@ -244,7 +244,7 @@ export function TransactionDialog({
                 <Label htmlFor={`${id}-receipt`}>{t("Budget.receipt")}</Label>
                 <FileInput
                   id={`${id}-receipt`}
-                  accept={RECEIPT_TYPES.join(",")}
+                  accept={RECEIPT_ACCEPT}
                   chooseLabel={transaction?.receipt ? t("Budget.replaceReceiptChoose") : undefined}
                   current={
                     transaction?.receipt && (
