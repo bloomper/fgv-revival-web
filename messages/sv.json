@@ -356,7 +356,7 @@
     "referenceLabelTooLong": "Benämningen får vara högst 100 tecken.",
     "yearInvalid": "Ange året med fyra siffror.",
     "receiptTooLarge": "Kvittot får vara högst 10 MB.",
-    "receiptType": "Kvittot måste vara en PDF eller en bild (JPEG, PNG, WebP, GIF eller HEIC).",
+    "receiptType": "Kvittot måste vara en PDF eller en bild (JPEG, PNG, WebP, GIF, TIFF, HEIC eller SVG).",
     "spexDateLabelRequired": "Skriv vad som händer, t.ex. premiär.",
     "spexDateLabelTooLong": "Texten får vara högst 100 tecken.",
     "phoneInvalid": "Ange ett telefonnummer med siffror, t.ex. 070-123 45 67.",

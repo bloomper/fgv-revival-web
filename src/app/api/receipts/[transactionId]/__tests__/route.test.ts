@@ -92,7 +92,7 @@ describe("/api/receipts/[transactionId]", () => {
   it("refuses an upload without a file, of another type or too large", async () => {
     expect((await upload("00000000-0000-7000-8000-000000000007")).status).toBe(400);
     expect(
-      (await upload("00000000-0000-7000-8000-000000000007", new File(["<svg/>"], "x.svg", { type: "image/svg+xml" })))
+      (await upload("00000000-0000-7000-8000-000000000007", new File(["<html></html>"], "x.html", { type: "text/html" })))
         .status
     ).toBe(400);
 
