@@ -17,10 +17,10 @@ export function createMaterialState() {
     nextId: 1,
     services: [
       service("SPEXFLIX", "Spexflix", null, [], 0),
-      service("MANUSARKIV", "Manusarkiv", "Script archive", [], 1),
+      service("SPEXARKIVET", "Spexarkivet", null, [], 1),
       service("SPEXIPEDIA", "Spexipedia", null, [], 2),
       service("SPEXIFY", "Spexify", null, [], 3),
-      service("LATARKIV", "Låtarkiv", "Song archive", [], 4),
+      service("SPEXGRAM", "Spexgram", null, [], 4),
       service("GOOGLE_DRIVE", "Google Drive", null, ["drive.google.com", "docs.google.com"], 5),
       service("DROPBOX", "Dropbox", null, ["dropbox.com"], 6),
       service("YOUTUBE", "YouTube", null, ["youtube.com", "youtu.be"], 7),
