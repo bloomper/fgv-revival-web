@@ -1967,7 +1967,7 @@
     "membershipCount": "{count} of {total} marked",
     "sync": {
       "title": "Sync to Spexregister",
-      "description": "Records the participation in Spexregister: the revival, and each participant's activity, position and role. The memberships the revival pays are asked for as one payment request in Medlemskap.",
+      "description": "Records the participation in Spexregister: the revival, and each participant's activity, position and role. Spexipedia's page of the revival gets its premiere, venues and number of performances. The memberships the revival pays are asked for as one payment request in Medlemskap.",
       "unavailable": "Spexregister cannot be reached right now, so what would be recorded cannot be shown. Try again in a while.",
       "notYet": "The sync is done when the revival is closing.",
       "revivalMissing": "The revival is not in Spexregister yet and is created first.",
@@ -1976,6 +1976,7 @@
       "operations": "Recorded",
       "operation": {
         "REVIVAL": "The revival",
+        "PERFORMANCES": "Performances in Spexipedia",
         "PARTICIPATION": "Participation",
         "TASK": "Position",
         "ACTOR": "Role",
@@ -2008,7 +2009,9 @@
         "NOT_FOUND": "not found in Spexregister"
       },
       "paymentPlanned": "{count, plural, one {A payment request for {year} will be made in Medlemskap for # membership.} other {A payment request for {year} will be made in Medlemskap for # memberships.}}",
-      "paymentRequested": "The payment request for the {year} memberships has been made in Medlemskap."
+      "paymentRequested": "The payment request for the {year} memberships has been made in Medlemskap.",
+      "performancesPlanned": "Spexipedia's page of the revival gets the premiere {premiere}, the venues {venues} and {count, plural, one {# performance} other {# performances}}. This replaces what it has; tours are entered in Spexipedia.",
+      "performancesWritten": "Spexipedia's page of the revival already has its premiere, venues and number of performances."
     },
     "anonymize": {
       "title": "Anonymization",
