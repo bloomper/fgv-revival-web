@@ -42,6 +42,7 @@ import {
 import { ParticipantEditDialog } from "@/components/participant/participant-edit-dialog.client";
 import { InviteDialog } from "@/components/participant/invite-dialog.client";
 import { ParticipantAddSheet } from "@/components/participant/participant-add-sheet.client";
+import { ParticipantName } from "@/components/participant/participant-name";
 import {
   ParticipationSettingsDialog,
   type ParticipationSettingsValue,
@@ -112,7 +113,13 @@ function NameCell({ participant }: { participant: ParticipantRow }) {
   return (
     <div className="flex min-w-40 flex-col items-start gap-1 whitespace-normal">
       <span className="flex flex-wrap items-center gap-2 font-medium">
-        {name || <span className="text-muted-foreground">{t("removedPerson")}</span>}
+        {name ? (
+          <span>
+            <ParticipantName person={participant} />
+          </span>
+        ) : (
+          <span className="text-muted-foreground">{t("removedPerson")}</span>
+        )}
         {participant.pending && <Badge variant="outline">{t("pendingPerson")}</Badge>}
         {participant.removed && <Badge variant="outline">{t("removed")}</Badge>}
       </span>

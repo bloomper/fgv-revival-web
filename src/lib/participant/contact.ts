@@ -19,11 +19,33 @@ export function whatsAppUrl(phone: string | null | undefined): string | null {
   return digits.length >= 8 ? `https://wa.me/${digits}` : null;
 }
 
+type NamedPerson = { firstName: string; lastName: string; nickName?: string | null };
+
+const same = (a: string, b: string) => a.trim().toLocaleLowerCase("sv") === b.trim().toLocaleLowerCase("sv");
+
 /**
- * First name, the nickname in quotes and the last name: Anna "Spexis" Andersson.
+ * The nicknames to show between the first and the last name, as Spexipedia shows them: the field may hold several,
+ * comma separated, and one that only repeats a name is left out.
  */
-export function participantName(person: { firstName: string; lastName: string; nickName?: string | null }): string {
-  return [person.firstName, person.nickName ? `"${person.nickName}"` : null, person.lastName]
+export function participantNicknames(person: NamedPerson): string[] {
+  const names = [person.firstName, person.lastName, ...`${person.firstName} ${person.lastName}`.split(/\s+/)].filter(
+    Boolean
+  );
+  const nicknames: string[] = [];
+
+  for (const nickname of (person.nickName ?? "").split(",").map((n) => n.trim())) {
+    if (nickname && !names.some((name) => same(name, nickname)) && !nicknames.some((n) => same(n, nickname))) {
+      nicknames.push(nickname);
+    }
+  }
+  return nicknames;
+}
+
+/**
+ * First name, the nicknames in quotes and the last name, as Spexipedia shows them: Anna ”Spexis” Andersson.
+ */
+export function participantName(person: NamedPerson): string {
+  return [person.firstName, ...participantNicknames(person).map((nickname) => `”${nickname}”`), person.lastName]
     .filter(Boolean)
     .join(" ")
     .trim();

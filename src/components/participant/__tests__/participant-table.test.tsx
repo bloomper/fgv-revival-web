@@ -165,7 +165,7 @@ describe("ParticipantTable", () => {
   it("shows names, positions, answers, fees, dietary needs and contact links", () => {
     render_();
 
-    const anna = screen.getByRole("row", { name: /Anna "Spexis" Andersson/ });
+    const anna = screen.getByRole("row", { name: /Anna ”Spexis” Andersson/ });
 
     expect(within(anna).getByText("Ensemble")).toBeInTheDocument();
     expect(within(anna).getByText("Ali Baba, Bas 1")).toBeInTheDocument();

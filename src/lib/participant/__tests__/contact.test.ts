@@ -26,7 +26,13 @@ describe("participantName", () => {
         lastName: "Andersson",
         nickName: "Spexis",
       })
-    ).toBe('Anna "Spexis" Andersson');
+    ).toBe("Anna ”Spexis” Andersson");
+  });
+
+  it("quotes several nicknames each and leaves out one that repeats a name", () => {
+    expect(participantName({ firstName: "Anna", lastName: "Andersson", nickName: "Spexis, anna, Ankan, spexis" })).toBe(
+      "Anna ”Spexis” ”Ankan” Andersson"
+    );
   });
 
   it("leaves out a missing nickname, and is empty for a removed pending person", () => {
