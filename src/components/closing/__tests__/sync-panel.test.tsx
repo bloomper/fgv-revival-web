@@ -47,6 +47,7 @@ const preview = (lastRun: ReturnType<typeof run> | null = null) => ({
   ],
   excluded: [{ id: "2", displayName: "Disa Deltagare" }],
   membershipYear: null,
+  performances: null as { premiere: string | null; venues: string[]; performances: number; exists: boolean } | null,
   payment: null as { year: number; participants: number; exists: boolean } | null,
   lastRun,
 });
@@ -79,6 +80,17 @@ describe("plannedOperations", () => {
         spexregisterRevivalExists: true,
         payment: { year: 2028, participants: 3, exists: true },
       })
+    ).toBe(1);
+  });
+});
+
+describe("plannedOperations and Spexipedia", () => {
+  it("counts the revival's performances on Spexipedia's page until they have been written", () => {
+    const performances = { premiere: "2028-04-14", venues: ["Lisebergsteatern"], performances: 3, exists: false };
+
+    expect(plannedOperations({ ...preview(), spexregisterRevivalExists: true, performances })).toBe(2);
+    expect(
+      plannedOperations({ ...preview(), spexregisterRevivalExists: true, performances: { ...performances, exists: true } })
     ).toBe(1);
   });
 });
@@ -125,6 +137,33 @@ describe("SyncPanel", () => {
       />
     );
     expect(screen.getByTestId("sync-payment")).toHaveTextContent("paymentRequested");
+  });
+
+  it("says what Spexipedia's page of the revival gets, or that it has it", () => {
+    const performances = {
+      premiere: "2028-04-14",
+      venues: ["Lisebergsteatern", "Stenhammarsalen"],
+      performances: 3,
+      exists: false,
+    };
+    const { rerender } = render(
+      <SyncPanel
+        revivalId="1"
+        preview={{ ...preview(), performances }}
+        canSync
+      />
+    );
+
+    expect(screen.getByTestId("sync-performances")).toHaveTextContent("performancesPlanned");
+
+    rerender(
+      <SyncPanel
+        revivalId="1"
+        preview={{ ...preview(), performances: { ...performances, exists: true } }}
+        canSync
+      />
+    );
+    expect(screen.getByTestId("sync-performances")).toHaveTextContent("performancesWritten");
   });
 
   it("polls a running run until it ends, then refreshes", async () => {

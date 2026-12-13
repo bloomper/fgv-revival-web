@@ -87,6 +87,7 @@ const SyncPreviewQuery = graphql(`
             }
             excluded { id displayName }
             membershipYear
+            performances { premiere venues performances exists }
             payment { year participants exists }
             lastRun { ...SyncRunFields }
         }

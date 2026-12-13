@@ -300,6 +300,8 @@ export function closingResolvers(ctx) {
             })),
             excluded: excluded.map(participants.ref),
             membershipYear: store().membershipYear[revival.id] ?? null,
+            // The mocked revivals have no premiere or shows: Spexipedia's page gets nothing from the sync
+            performances: null,
             payment,
             lastRun: run && toRun(run),
           },

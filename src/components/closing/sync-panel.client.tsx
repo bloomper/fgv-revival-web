@@ -21,7 +21,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@bloomper/fgv-web-ui/ui/table";
 import { startSyncAction, syncFinishedAction, syncRunAction } from "@/app/(app)/revivals/[id]/closing/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
-import { formatInstant } from "@/utils/format";
+import { formatDate, formatInstant } from "@/utils/format";
 import { track } from "@/utils/umami";
 
 type Preview = NonNullable<SyncPreviewQuery["syncPreview"]>;
@@ -29,9 +29,12 @@ type Preview = NonNullable<SyncPreviewQuery["syncPreview"]>;
 /** How often a running sync is asked for its progress. */
 export const SYNC_POLL_MS = 2000;
 
-/** What starting the sync would write: the planned operations, plus creating the revival when Spexregister lacks it. */
+/**
+ * What starting the sync would write: the planned operations, plus creating the revival when Spexregister lacks it, its
+ * performances on Spexipedia's page and the payment request.
+ */
 export function plannedOperations(
-  preview: Pick<Preview, "participants" | "spexregisterRevivalExists" | "payment">
+  preview: Pick<Preview, "participants" | "spexregisterRevivalExists" | "payment"> & Partial<Pick<Preview, "performances">>
 ): number {
   return (
     preview.participants.reduce(
@@ -39,6 +42,7 @@ export function plannedOperations(
       0
     ) +
     (preview.spexregisterRevivalExists ? 0 : 1) +
+    (preview.performances && !preview.performances.exists ? 1 : 0) +
     (preview.payment && !preview.payment.exists ? 1 : 0)
   );
 }
@@ -161,6 +165,20 @@ export function SyncPanel({ revivalId, preview, canSync }: { revivalId: string; 
   return (
     <div className="space-y-4">
       {!preview.spexregisterRevivalExists && <p className="text-sm">{t("revivalMissing")}</p>}
+      {preview.performances && (
+        <p
+          className="text-sm"
+          data-testid="sync-performances"
+        >
+          {preview.performances.exists
+            ? t("performancesWritten")
+            : t("performancesPlanned", {
+                count: preview.performances.performances,
+                premiere: formatDate(preview.performances.premiere) ?? "–",
+                venues: preview.performances.venues.join(", ") || "–",
+              })}
+        </p>
+      )}
       {preview.payment && (
         <p
           className="text-sm"
