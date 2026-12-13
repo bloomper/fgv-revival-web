@@ -34,7 +34,7 @@ test.describe("Closing: the directeur records the surplus, marks memberships, sy
     const membership = page.getByRole("region", { name: "FGV-medlemskap" });
 
     await expect(membership.getByLabel("År")).toHaveValue("2028");
-    await membership.getByRole("checkbox", { name: 'Anna "Spexis" Andersson' }).check();
+    await membership.getByRole("checkbox", { name: "Anna ”Spexis” Andersson" }).check();
     await membership.getByRole("button", { name: "Spara" }).click();
     await expect(page.getByText("Medlemskapen sparades")).toBeVisible();
 

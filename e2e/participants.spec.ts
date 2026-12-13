@@ -20,11 +20,11 @@ test.describe("Participants: the steering group adds and invites, the participan
     await page.getByRole("button", { name: "Lägg till deltagare" }).click();
     const sheet = page.getByRole("dialog", { name: "Lägg till deltagare" });
 
-    await expect(sheet.getByRole("checkbox", { name: 'Anna "Spexis" Andersson' })).toBeVisible();
+    await expect(sheet.getByRole("checkbox", { name: "Anna ”Spexis” Andersson" })).toBeVisible();
     await expect(sheet.getByText("Ali Baba 2008, Ali Baba 1956")).toBeVisible();
     // Deceased spexare are never candidates
     await expect(sheet.getByText("Cecilia Carlsson")).toHaveCount(0);
-    await sheet.getByRole("checkbox", { name: 'Anna "Spexis" Andersson' }).check();
+    await sheet.getByRole("checkbox", { name: "Anna ”Spexis” Andersson" }).check();
     await sheet.getByRole("checkbox", { name: "Bertil Bengtsson" }).check();
     await sheet.getByRole("button", { name: "Lägg till markerade (2)" }).click();
     await expect(page.getByText("2 deltagare lades till")).toBeVisible();
@@ -66,13 +66,13 @@ test.describe("Participants: the steering group adds and invites, the participan
     const anna = page.getByRole("row").filter({ hasText: "Anna" });
 
     await expect(anna).toContainText("800 kr");
-    await expect(anna.getByRole("link", { name: 'Skriv till Anna "Spexis" Andersson på WhatsApp' })).toHaveAttribute(
+    await expect(anna.getByRole("link", { name: "Skriv till Anna ”Spexis” Andersson på WhatsApp" })).toHaveAttribute(
       "href",
       "https://wa.me/46701112233"
     );
-    await anna.getByRole("switch", { name: 'Spexpengar betalda: Anna "Spexis" Andersson' }).click();
+    await anna.getByRole("switch", { name: "Spexpengar betalda: Anna ”Spexis” Andersson" }).click();
     await expect(page.getByText("Markerad som betald")).toBeVisible();
-    await expect(anna.getByRole("switch", { name: 'Spexpengar betalda: Anna "Spexis" Andersson' })).toBeChecked();
+    await expect(anna.getByRole("switch", { name: "Spexpengar betalda: Anna ”Spexis” Andersson" })).toBeChecked();
 
     await page.getByRole("button", { name: "Inställningar" }).click();
     const settings = page.getByRole("dialog", { name: "Inställningar för deltagare" });
@@ -216,7 +216,7 @@ test.describe("Participants: the steering group adds and invites, the participan
       await page.getByRole("menuitem", { name: "Redigera" }).click();
       return page.getByRole("dialog", { name: `Redigera ${name}` });
     };
-    let dialog = await edit('Anna "Spexis" Andersson');
+    let dialog = await edit("Anna ”Spexis” Andersson");
 
     await expect(dialog.getByRole("checkbox", { name: "Använd nyuppsättningens avgift" })).toBeChecked();
     await expect(dialog.getByLabel("Egen avgift")).toBeDisabled();
@@ -226,7 +226,7 @@ test.describe("Participants: the steering group adds and invites, the participan
     await expect(dialog).toBeHidden();
     await expect(anna).toContainText("500 kr");
 
-    dialog = await edit('Anna "Spexis" Andersson');
+    dialog = await edit("Anna ”Spexis” Andersson");
     await expect(dialog.getByLabel("Egen avgift")).toHaveValue("500");
     await dialog.getByRole("checkbox", { name: "Använd nyuppsättningens avgift" }).check();
     await dialog.getByRole("button", { name: "Spara" }).click();

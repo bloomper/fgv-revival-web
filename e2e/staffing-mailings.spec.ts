@@ -94,7 +94,7 @@ test.describe("Staffing and mailings: availability, shifts, the mailing plan and
     // Disa said she can that day; Anna has not answered
     await expect(options.first()).toContainText("Disa Deltagare");
     await expect(options.first()).toContainText("Kan");
-    await expect(options.nth(1)).toContainText('Anna "Spexis" Andersson');
+    await expect(options.nth(1)).toContainText("Anna ”Spexis” Andersson");
     await expect(options.nth(1)).toContainText("Inget svar");
     await options.first().click();
     await expect(page.getByText("Disa Deltagare har passet")).toBeVisible();
