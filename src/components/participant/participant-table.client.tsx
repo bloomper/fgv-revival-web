@@ -27,7 +27,7 @@ import { Input } from "@bloomper/fgv-web-ui/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@bloomper/fgv-web-ui/ui/popover";
 import { Switch } from "@bloomper/fgv-web-ui/ui/switch";
 import { DataEmpty } from "@bloomper/fgv-web-ui/shell/data-empty";
-import { DataFilter } from "@/components/data-filter";
+import { DataFilter } from "@bloomper/fgv-web-ui/shell/data-filter";
 import { DataTable, type DataTableColumnDef, selectColumn, SortableHeader } from "@/components/data-table.client";
 import { AmountText } from "@/components/budget/budget-labels";
 import { UrlSwitch } from "@/components/budget/url-switch.client";

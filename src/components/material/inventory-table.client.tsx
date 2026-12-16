@@ -15,7 +15,7 @@ import {
 } from "@bloomper/fgv-web-ui/ui/dropdown-menu";
 import { Input } from "@bloomper/fgv-web-ui/ui/input";
 import { DataEmpty } from "@bloomper/fgv-web-ui/shell/data-empty";
-import { DataFilter } from "@/components/data-filter";
+import { DataFilter } from "@bloomper/fgv-web-ui/shell/data-filter";
 import { DataTable, type DataTableColumnDef, SortableHeader } from "@/components/data-table.client";
 import { PlainText } from "@/components/plain-text";
 import { UrlSwitch } from "@/components/budget/url-switch.client";

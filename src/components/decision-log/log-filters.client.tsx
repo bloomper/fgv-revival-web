@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { Input } from "@bloomper/fgv-web-ui/ui/input";
-import { DataFilter } from "@/components/data-filter";
+import { DataFilter } from "@bloomper/fgv-web-ui/shell/data-filter";
 import { isLogFiltered, LOG_ENTRY_TYPES, logFilterQuery, type LogFilterValues } from "@/lib/decision-log/schema";
 import { formatDate } from "@/utils/format";
 

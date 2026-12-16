@@ -13,6 +13,7 @@ import { EventChecklistDialog, type EventTemplate } from "@/components/checklist
 import { CHECKLIST_FILTERS, checklistFilterQuery, parseChecklistFilter } from "@/lib/checklist/schema";
 import { formatDate } from "@/utils/format";
 import { cn } from "@/utils/utils";
+import { chipVariants } from "@bloomper/fgv-web-ui/shell/chips";
 
 export type ChecklistSummary = {
   id: string;
@@ -147,10 +148,7 @@ export function ChecklistNav({
               key={key}
               href={`${base}${checklistFilterQuery(filter, key)}`}
               aria-pressed={!!filter?.[key]}
-              className={cn(
-                "hover:bg-accent rounded-full border px-2.5 py-0.5 text-xs",
-                filter?.[key] && "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
-              )}
+              className={chipVariants({ active: !!filter?.[key] })}
             >
               {t(`filter.${key}`)}
             </Link>
