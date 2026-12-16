@@ -23,7 +23,7 @@ export default async function MaintenancePage() {
           description={t("intro")}
         />
         <RefreshWhileRunning running={jobs.some((job) => job.running)} />
-        <ul className="grid max-w-4xl gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {jobs.map((job) => (
             <li
               key={job.job}
@@ -49,10 +49,12 @@ export default async function MaintenancePage() {
                 </dd>
               </dl>
               <div>
-                <RunJobButton
-                  job={job.job}
-                  running={job.running}
-                />
+                <div className="mt-auto">
+                  <RunJobButton
+                    job={job.job}
+                    running={job.running}
+                  />
+                </div>
               </div>
             </li>
           ))}
