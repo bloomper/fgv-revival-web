@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { DELETE, GET, POST } from "@/app/api/receipts/[transactionId]/route";
@@ -92,8 +93,12 @@ describe("/api/receipts/[transactionId]", () => {
   it("refuses an upload without a file, of another type or too large", async () => {
     expect((await upload("00000000-0000-7000-8000-000000000007")).status).toBe(400);
     expect(
-      (await upload("00000000-0000-7000-8000-000000000007", new File(["<html></html>"], "x.html", { type: "text/html" })))
-        .status
+      (
+        await upload(
+          "00000000-0000-7000-8000-000000000007",
+          new File(["<html></html>"], "x.html", { type: "text/html" })
+        )
+      ).status
     ).toBe(400);
 
     const large = new File([new Uint8Array(10 * 1024 * 1024 + 1)], "big.pdf", { type: "application/pdf" });
