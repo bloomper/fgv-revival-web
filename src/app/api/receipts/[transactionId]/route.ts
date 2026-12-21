@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiFetch } from "@/lib/api.server";
 import { ID } from "@/lib/id";
+import { crossSite, invalid, sameOrigin } from "@/lib/http/proxy.server";
 import { receiptProblem } from "@/lib/budget/schema";
 
 type Params = { params: Promise<{ transactionId: string }> };
@@ -9,29 +10,6 @@ async function transactionPath({ params }: Params): Promise<string | null> {
   const { transactionId } = await params;
 
   return ID.test(transactionId) ? `/api/transactions/${transactionId}/receipt` : null;
-}
-
-const invalid = () => NextResponse.json({ code: "BAD_REQUEST", message: "Invalid request" }, { status: 400 });
-const forbidden = () => NextResponse.json({ code: "FORBIDDEN", message: "Cross-site request" }, { status: 403 });
-
-/**
- * Whether a request that changes something comes from this application's own pages. Route handlers get none of the
- * origin check server actions have, and the session cookie is sent from sibling subdomains too.
- */
-function sameOrigin(request: NextRequest): boolean {
-  const origin = request.headers.get("origin");
-
-  if (!origin) {
-    return true;
-  }
-
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
-
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
 }
 
 /**
@@ -81,7 +59,7 @@ export async function POST(request: NextRequest, context: Params) {
     return invalid();
   }
   if (!sameOrigin(request)) {
-    return forbidden();
+    return crossSite();
   }
 
   const form = await request.formData().catch(() => null);
@@ -123,7 +101,7 @@ export async function DELETE(request: NextRequest, context: Params) {
     return invalid();
   }
   if (!sameOrigin(request)) {
-    return forbidden();
+    return crossSite();
   }
 
   const response = await apiFetch(path, { method: "DELETE" });
