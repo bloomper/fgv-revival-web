@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import {
@@ -8,8 +8,6 @@ import {
   CalendarCheck,
   CalendarClock,
   CalendarDays,
-  ChevronLeft,
-  ChevronRight,
   ClipboardCheck,
   Flag,
   FolderOpen,
@@ -22,6 +20,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ScrollArrows } from "@bloomper/fgv-web-ui/shell/scroll-arrows";
 import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
 import { cn } from "@bloomper/fgv-web-ui/utils";
 
@@ -54,56 +53,6 @@ function WorkCount({ open, overdue, label }: { open: number; overdue: number; la
         </Badge>
       )}
     </span>
-  );
-}
-
-/** Which ends of a horizontally scrolling element still have content hidden beyond them. */
-function useOverflow(ref: RefObject<HTMLElement | null>, key: unknown) {
-  const [overflow, setOverflow] = useState({ start: false, end: false });
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) {
-      return;
-    }
-    const update = () => {
-      const { scrollLeft, scrollWidth, clientWidth } = element;
-      setOverflow({ start: scrollLeft > 1, end: scrollLeft + clientWidth < scrollWidth - 1 });
-    };
-    update();
-    element.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    if (element.firstElementChild) {
-      observer.observe(element.firstElementChild);
-    }
-    return () => {
-      element.removeEventListener("scroll", update);
-      observer.disconnect();
-    };
-  }, [ref, key]);
-
-  return overflow;
-}
-
-function ScrollButton({ side, onClick }: { side: "start" | "end"; onClick: () => void }) {
-  const Icon = side === "start" ? ChevronLeft : ChevronRight;
-  return (
-    // Pointer-only: keyboard users reach every tab by Tab, which scrolls it into view.
-    <button
-      type="button"
-      tabIndex={-1}
-      aria-hidden
-      onClick={onClick}
-      className={cn(
-        "text-muted-foreground hover:text-foreground absolute inset-y-0 z-10 flex w-10 items-center [&_svg]:size-4",
-        side === "start"
-          ? "fgv-page-bar fgv-page-fade-left from-background left-0 justify-start bg-linear-to-r from-50% to-transparent"
-          : "fgv-page-bar fgv-page-fade-right from-background right-0 justify-end bg-linear-to-l from-50% to-transparent"
-      )}
-    >
-      <Icon />
-    </button>
   );
 }
 
@@ -201,35 +150,18 @@ export function RevivalTabs({
   ];
 
   const scroller = useRef<HTMLDivElement>(null);
-  const overflow = useOverflow(scroller, tabs.length);
 
   // Bring the active tab into view, so a section far to the right is not hidden on a narrow screen.
   useEffect(() => {
     scroller.current?.querySelector("[aria-current=page]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [segment]);
 
-  const scrollBy = (direction: 1 | -1) => {
-    const element = scroller.current;
-    element?.scrollBy({ left: direction * element.clientWidth * 0.75, behavior: "smooth" });
-  };
-
   return (
     <nav
       aria-label={t("sections")}
       className="relative -mx-4 md:mx-0 print:hidden"
     >
-      {overflow.start && (
-        <ScrollButton
-          side="start"
-          onClick={() => scrollBy(-1)}
-        />
-      )}
-      {overflow.end && (
-        <ScrollButton
-          side="end"
-          onClick={() => scrollBy(1)}
-        />
-      )}
+      <ScrollArrows row={scroller} />
       <div
         ref={scroller}
         className="scroll-px-10 [scrollbar-width:none] overflow-x-auto overflow-y-hidden px-4 md:px-0 [&::-webkit-scrollbar]:hidden"
