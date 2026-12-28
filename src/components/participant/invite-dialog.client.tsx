@@ -19,7 +19,7 @@ import { useActionFeedback } from "@/hooks/use-action-feedback";
 import type { ParticipantFieldsFragment } from "@/gql/graphql";
 import { participantName } from "@/lib/participant/contact";
 import { INVITATION_LANGUAGES } from "@/lib/participant/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 const KNOWN_REASONS = ["NO_EMAIL", "REMOVED", "DECLINED", "ALREADY_MEMBER"];
 

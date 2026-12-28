@@ -34,7 +34,7 @@ import {
   MAX_MATERIAL_COMMENT,
   MAX_MATERIAL_TITLE,
 } from "@/lib/material/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type EditableMaterial = {
   id: string;

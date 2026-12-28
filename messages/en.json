@@ -8,8 +8,6 @@
   },
   "Common": {
     "login": "Log in",
-    "logout": "Log out",
-    "loggedOut": "You are logged out",
     "save": "Save",
     "cancel": "Cancel",
     "add": "Add",
@@ -18,12 +16,9 @@
     "edit": "Edit",
     "close": "Close",
     "reload": "Reload",
-    "chooseFile": "Choose file…",
-    "noFileChosen": "No file chosen",
     "confirm": "Confirm",
     "loading": "Loading…",
     "saved": "Saved",
-    "myFgvAccount": "My FGV account",
     "search": "Search",
     "selected": "{count, plural, =1 {# selected} other {# selected}}",
     "reset": "Reset",
@@ -38,23 +33,7 @@
     "lastPage": "Last page",
     "clearSearch": "Clear search",
     "datePlaceholder": "YYYY-MM-DD",
-    "pickDate": "Pick a date",
-    "validation": {
-      "valueMissing": "Please fill in this field.",
-      "selectMissing": "Please select an option.",
-      "checkboxMissing": "Please tick this box to continue.",
-      "fileMissing": "Please choose a file.",
-      "email": "Please enter a valid email address.",
-      "url": "Please enter a valid web address.",
-      "number": "Please enter a number.",
-      "format": "Please enter a value in the right format.",
-      "patternWithHint": "Please enter a value in the right format: {hint}",
-      "tooShort": "Please enter at least {min} characters.",
-      "tooLong": "Please enter at most {max} characters.",
-      "rangeUnderflow": "The value must be at least {min}.",
-      "rangeOverflow": "The value must be at most {max}.",
-      "step": "Please enter a valid value."
-    }
+    "pickDate": "Pick a date"
   },
   "Nav": {
     "home": "Home",
@@ -417,19 +396,11 @@
   "About": {
     "title": "About",
     "heading": "About Nyuppsättning",
-    "description": "Nyuppsättning is provided by FGV to support the steering groups that put on a Chalmersspex again, from proposal to archiving.",
-    "behindTheScenes": "Behind the scenes",
-    "feedback": "Feedback",
-    "feedbackDescription": "We value your opinion. Do you have suggestions for improvements or have you found a bug? Get in touch at {email}.",
-    "feedbackAction": "Send an email"
+    "description": "Nyuppsättning is provided by FGV to support the steering groups that put on a Chalmersspex again, from proposal to archiving."
   },
   "Support": {
     "title": "Support",
-    "heading": "How can we help?",
-    "description": "Have you found a technical fault, are you having trouble logging in, or are you missing access to a revival? We are happy to help you sort it out.",
-    "contact": "Contact support",
-    "contactDescription": "Describe your problem as clearly as possible. Get in touch at {email}.",
-    "contactAction": "Send a support request"
+    "description": "Have you found a technical fault, are you having trouble logging in, or are you missing access to a revival? We are happy to help you sort it out."
   },
   "CommandPalette": {
     "title": "Command palette",

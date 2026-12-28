@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@bloomper/fgv-web-ui/ui/dropdown-menu";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Downloads the guide as a PDF in Swedish or English: a version, or a revival's guide.

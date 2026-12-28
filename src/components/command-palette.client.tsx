@@ -34,7 +34,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@bloomper
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { useRoles } from "@/components/roles-provider.client";
 import { canReadAllRevivals, isSuperAdmin } from "@/utils/auth";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 type PaletteEntry = {
   id: string;

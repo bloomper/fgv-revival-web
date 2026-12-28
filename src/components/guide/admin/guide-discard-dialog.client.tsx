@@ -17,7 +17,7 @@ import {
 } from "@bloomper/fgv-web-ui/ui/alert-dialog";
 import { discardGuideAction } from "@/app/(app)/admin/guide/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Discards the draft after explicit confirmation, saying how many accepted suggestions will reopen.

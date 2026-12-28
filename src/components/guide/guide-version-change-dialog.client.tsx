@@ -25,7 +25,7 @@ import { GuideChanges } from "@/components/guide/guide-changes.client";
 import { pickText } from "@/components/guide/localized";
 import { RemovalWarning } from "@/components/guide/removal-warning.client";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 type Version = { id: string; label?: string | null };
 type Removal = NonNullable<RevivalGuideVersionChangeImpactQuery["revival"]>["guideVersionChangeImpact"][number];

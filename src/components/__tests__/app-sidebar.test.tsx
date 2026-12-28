@@ -23,7 +23,7 @@ vi.mock("next/link", () => ({
 vi.mock("@bloomper/fgv-web-ui/hooks/use-is-client", () => ({
   useIsClient: () => true,
 }));
-vi.mock("@/components/nav-user.client", () => ({
+vi.mock("@bloomper/fgv-web-ui/shell/nav-user", () => ({
   NavUser: () => null,
 }));
 

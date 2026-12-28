@@ -34,7 +34,7 @@ import { RemoveMemberDialog } from "@/components/member/remove-member-dialog.cli
 import { setCapabilitiesAction } from "@/app/(app)/revivals/[id]/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { formatInstant } from "@/utils/format";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export const MEMBER_ROLES: AssignableRole[] = ["DIRECTEUR", "STEERING_GROUP"];
 

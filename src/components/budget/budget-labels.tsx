@@ -5,7 +5,7 @@ import { NativeSelect } from "@bloomper/fgv-web-ui/ui/native-select";
 import { catalogChoices, catalogName } from "@/components/catalog/catalog";
 import type { LocalizedTextValue } from "@/components/guide/localized";
 import { formatAmount } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 export type BudgetCategoryKind = "INCOME" | "COST";
 

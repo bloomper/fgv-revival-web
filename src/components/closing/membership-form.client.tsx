@@ -9,7 +9,7 @@ import { Label } from "@bloomper/fgv-web-ui/ui/label";
 import { setMembershipAction } from "@/app/(app)/revivals/[id]/closing/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { membershipYearSchema } from "@/lib/closing/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type MembershipParticipant = { id: string; name: string; membershipPaid: boolean };
 

@@ -5,7 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@bloomper/fgv-web-ui/ui/ale
 import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
 import type { Clash, CrossTimelineMonth } from "@/components/revival/timeline-clashes";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 function weekLabel(week: string) {
   const [year, number] = week.split("-W");

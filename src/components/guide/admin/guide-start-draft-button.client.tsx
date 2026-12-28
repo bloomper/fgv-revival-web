@@ -7,7 +7,7 @@ import { FilePlus2 } from "lucide-react";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { startDraftAction } from "@/app/(app)/admin/guide/draft/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Starts a draft as a copy of the latest version, or empty before the first one, then opens the editor.

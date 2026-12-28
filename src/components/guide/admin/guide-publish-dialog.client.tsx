@@ -22,7 +22,7 @@ import { pickText } from "@/components/guide/localized";
 import { RemovalWarning } from "@/components/guide/removal-warning.client";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { guidePublishSchema, type GuidePublishValues } from "@/lib/guide/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type RemovedChapter = {
   key: string;

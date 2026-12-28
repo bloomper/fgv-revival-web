@@ -18,7 +18,7 @@ import {
 import type { RevivalStatus } from "@/gql/graphql";
 import { changeStatusAction } from "@/app/(app)/revivals/[id]/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Offers exactly the statuses the server allows (`permissions.allowedStatuses`) and sends the status shown as `from`,

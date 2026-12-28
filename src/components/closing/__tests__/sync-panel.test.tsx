@@ -10,7 +10,7 @@ const refresh = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/app/(app)/revivals/[id]/closing/actions.server", () => actions);
 vi.mock("@/hooks/use-action-feedback", () => ({ useActionFeedback: () => (result: { ok: boolean }) => result.ok }));
-vi.mock("@/utils/umami", () => ({ track }));
+vi.mock("@bloomper/fgv-web-ui/shell/track", () => ({ track }));
 
 const run = (status: "RUNNING" | "DONE" | "FAILED", done: number, failed = 0) => ({
   id: "run-1",
@@ -90,7 +90,11 @@ describe("plannedOperations and Spexipedia", () => {
 
     expect(plannedOperations({ ...preview(), spexregisterRevivalExists: true, performances })).toBe(2);
     expect(
-      plannedOperations({ ...preview(), spexregisterRevivalExists: true, performances: { ...performances, exists: true } })
+      plannedOperations({
+        ...preview(),
+        spexregisterRevivalExists: true,
+        performances: { ...performances, exists: true },
+      })
     ).toBe(1);
   });
 });

@@ -7,7 +7,7 @@ import { catalogName } from "@/components/catalog/catalog";
 import type { LocalizedTextValue } from "@/components/guide/localized";
 import type { PositionValue } from "@/components/participant/participant-labels";
 import { hostOf } from "@/lib/material/hosts";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 export type LinkServiceValue = {
   id: string;

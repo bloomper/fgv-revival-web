@@ -5,7 +5,7 @@ import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
 import { CancelledBadge, PremiereDistanceLabel } from "@/components/event/event-labels";
 import { formatEventDates, type TimelineItem, type TimelineMonth } from "@/components/event/timeline";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 const ICONS = { premiere: Star, show: Drama, meeting: CalendarCheck, event: CalendarDays };
 

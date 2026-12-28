@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 export interface RevivalWork {
   openEntries: number;
@@ -98,8 +98,8 @@ function ScrollButton({ side, onClick }: { side: "start" | "end"; onClick: () =>
       className={cn(
         "text-muted-foreground hover:text-foreground absolute inset-y-0 z-10 flex w-10 items-center [&_svg]:size-4",
         side === "start"
-          ? "from-background left-0 justify-start bg-linear-to-r from-50% to-transparent"
-          : "from-background right-0 justify-end bg-linear-to-l from-50% to-transparent"
+          ? "fgv-page-bar fgv-page-fade-left from-background left-0 justify-start bg-linear-to-r from-50% to-transparent"
+          : "fgv-page-bar fgv-page-fade-right from-background right-0 justify-end bg-linear-to-l from-50% to-transparent"
       )}
     >
       <Icon />

@@ -10,7 +10,7 @@ import { useWeekday } from "@/hooks/use-weekday";
 import type { ShiftSlotFieldsFragment } from "@/gql/graphql";
 import { compareSlots } from "@/lib/staffing/staffing";
 import { formatDate } from "@/utils/format";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /** Whether the caller signed up for the slot themselves, so may withdraw. */
 function selfSignedUp(slot: ShiftSlotFieldsFragment, participantId: string) {

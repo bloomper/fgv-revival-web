@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeftRight, Calculator, LayoutDashboard, List, type LucideIcon } from "lucide-react";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 const VIEWS: { segment: string | null; key: string; icon: LucideIcon }[] = [
   { segment: null, key: "overview", icon: LayoutDashboard },

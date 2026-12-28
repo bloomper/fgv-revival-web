@@ -33,7 +33,7 @@ import {
   MAX_EVENT_LOCATION,
   MAX_EVENT_TITLE,
 } from "@/lib/event/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -12,7 +12,7 @@ import { pickText } from "@/components/guide/localized";
 import { EventChecklistDialog, type EventTemplate } from "@/components/checklist/event-checklist-dialog.client";
 import { CHECKLIST_FILTERS, checklistFilterQuery, parseChecklistFilter } from "@/lib/checklist/schema";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 import { chipVariants } from "@bloomper/fgv-web-ui/shell/chips";
 
 export type ChecklistSummary = {

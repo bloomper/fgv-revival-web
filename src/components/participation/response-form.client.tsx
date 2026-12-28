@@ -16,8 +16,8 @@ import { useActionFeedback } from "@/hooks/use-action-feedback";
 import type { ParticipantResponse } from "@/gql/graphql";
 import { ANSWERS, type RespondValues, respondValuesSchema } from "@/lib/participant/schema";
 import { formatInstant } from "@/utils/format";
-import { track } from "@/utils/umami";
-import { cn } from "@/utils/utils";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 const ICONS = { YES: Check, MAYBE: CircleHelp, NO: X } as const;
 

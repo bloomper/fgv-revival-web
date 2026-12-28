@@ -9,7 +9,7 @@ import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { ScrollArea } from "@bloomper/fgv-web-ui/ui/scroll-area";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@bloomper/fgv-web-ui/ui/sheet";
 import { pickText } from "@/components/guide/localized";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 type Text = { sv: string; en?: string | null };
 
@@ -140,7 +140,7 @@ export function GuideChapterNav({ chapters, basePath }: { chapters: NavChapter[]
 
   return (
     <>
-      <div className="bg-background sticky top-(--header-height) z-10 -mx-4 border-b px-4 py-2 lg:hidden">
+      <div className="fgv-page-bar bg-background sticky top-(--header-height) z-10 -mx-4 border-b px-4 py-2 lg:hidden">
         <Sheet
           open={open}
           onOpenChange={setOpen}

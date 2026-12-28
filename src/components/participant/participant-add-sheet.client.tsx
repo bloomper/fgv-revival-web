@@ -30,8 +30,8 @@ import {
   type PendingPersonValues,
   pendingPersonValuesSchema,
 } from "@/lib/participant/schema";
-import { track } from "@/utils/umami";
-import { cn } from "@/utils/utils";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 type Candidate = SpexareCandidateFieldsFragment;
 type TabKey = "candidates" | "search" | "pending";

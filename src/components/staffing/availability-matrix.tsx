@@ -3,7 +3,7 @@ import { Check, CircleHelp, X } from "lucide-react";
 import type { AvailabilityAnswer, ParticipantKind } from "@/gql/graphql";
 import { answerFor, type AvailabilityDayValue, eventDays } from "@/lib/staffing/staffing";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 const ICONS = { YES: Check, MAYBE: CircleHelp, NO: X } as const;
 const TONES: Record<AvailabilityAnswer, string> = {

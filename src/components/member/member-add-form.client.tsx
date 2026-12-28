@@ -14,7 +14,7 @@ import { X } from "lucide-react";
 import { addMemberAction, searchMemberCandidatesAction } from "@/app/(app)/revivals/[id]/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { MAX_MEMBER_NAME, memberAddSchema, MIN_MEMBER_QUERY } from "@/lib/revival/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type AssignableRole = Extract<RevivalRole, "DIRECTEUR" | "STEERING_GROUP">;
 

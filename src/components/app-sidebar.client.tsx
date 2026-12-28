@@ -6,7 +6,8 @@ import { BookMarked, BookOpen, Drama, House, type LucideIcon, Settings, Theater,
 
 import { NavMain } from "@bloomper/fgv-web-ui/shell/nav-main";
 import { NavSecondary, SidebarBrand } from "@bloomper/fgv-web-ui/shell/sidebar-parts";
-import { NavUser } from "@/components/nav-user.client";
+import { NavUser } from "@bloomper/fgv-web-ui/shell/nav-user";
+import { useSession } from "@/lib/auth-client";
 import { Sidebar, SidebarContent, SidebarFooter, useSidebar } from "@bloomper/fgv-web-ui/ui/sidebar";
 import { Role } from "@/types/auth";
 import { canReadAllRevivals, isSuperAdmin } from "@/utils/auth";
@@ -42,6 +43,7 @@ export function AppSidebar({ roles, accountUrl, guideReadable, ...props }: AppSi
   const pathname = usePathname();
   const t = useTranslations();
   const isClient = useIsClient();
+  const { data: session } = useSession();
   const { isMobile, setOpenMobile } = useSidebar();
 
   const closeOnNavigate = (event: React.MouseEvent) => {
@@ -154,7 +156,14 @@ export function AppSidebar({ roles, accountUrl, guideReadable, ...props }: AppSi
           </div>
         )}
       </SidebarContent>
-      <SidebarFooter onClickCapture={closeOnNavigate}>{isClient && <NavUser accountUrl={accountUrl} />}</SidebarFooter>
+      <SidebarFooter onClickCapture={closeOnNavigate}>
+        {isClient && (
+          <NavUser
+            accountUrl={accountUrl}
+            user={session?.user}
+          />
+        )}
+      </SidebarFooter>
     </Sidebar>
   );
 }

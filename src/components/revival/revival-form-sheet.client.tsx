@@ -31,7 +31,7 @@ import {
 } from "@/app/(app)/revivals/manage/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { revivalCreateSchema, type RevivalCreateValues, revivalYears } from "@/lib/revival/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 function SpexPicker({ value, onChange }: { value: SpexOption | null; onChange: (spex: SpexOption | null) => void }) {
   const t = useTranslations("CreateDialog");

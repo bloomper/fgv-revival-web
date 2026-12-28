@@ -10,7 +10,7 @@ import { getRevisionsAction, type Revision } from "@/app/(app)/history/actions.s
 import type { AuditedType } from "@/gql/graphql";
 import { historyFieldLabel, historyValue } from "@/components/history/history";
 import { formatInstant } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 export type HistoryTarget = { type: AuditedType; id: string; title: string };
 

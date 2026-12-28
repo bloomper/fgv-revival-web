@@ -25,7 +25,7 @@ import { GuideMarkdown } from "@/components/guide/guide-markdown";
 import { pickText } from "@/components/guide/localized";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { guideSuggestionSchema, type GuideSuggestionValues, MAX_ITEM_TEXT, MAX_REASON } from "@/lib/guide/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 type Place = { chapterKey: string; sectionKey: string | null };
 type Chapter = { key: string; title: { sv: string; en?: string | null } };

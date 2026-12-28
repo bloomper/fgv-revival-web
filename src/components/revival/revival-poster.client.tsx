@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Drama } from "lucide-react";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 /**
  * The poster of a revival's spex from Spexregister, through `/api/revival-poster`, or a placeholder when the spex has

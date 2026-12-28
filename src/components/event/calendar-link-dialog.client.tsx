@@ -20,7 +20,7 @@ import { Label } from "@bloomper/fgv-web-ui/ui/label";
 import { createCalendarFeedAction, revokeCalendarFeedAction } from "@/app/(app)/revivals/[id]/events/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { formatInstant } from "@/utils/format";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * The caller's secret calendar link for the revival: created, replaced or turned off here. The address is

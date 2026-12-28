@@ -13,7 +13,7 @@ import { getChecklistTemplate } from "@/lib/checklist/template.server";
 import { isSuperAdmin } from "@/utils/auth";
 import { Policies } from "@/utils/policy.server";
 import { withPolicyPage } from "@/utils/route.server";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 async function load(id: string) {
   try {
