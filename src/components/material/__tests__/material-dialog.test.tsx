@@ -9,7 +9,7 @@ const track = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock("@/app/(app)/revivals/[id]/materials/actions.server", () => actions);
 vi.mock("@/hooks/use-action-feedback", () => ({ useActionFeedback: () => (result: { ok: boolean }) => result.ok }));
-vi.mock("@/utils/umami", () => ({ track }));
+vi.mock("@bloomper/fgv-web-ui/shell/track", () => ({ track }));
 
 const drive = {
   id: "GOOGLE_DRIVE",

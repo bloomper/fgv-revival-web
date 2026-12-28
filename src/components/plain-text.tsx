@@ -1,5 +1,5 @@
 import { linkify } from "@/lib/linkify";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 /**
  * The steering group's own text: rendered as text with line breaks kept and http(s) links clickable, never as

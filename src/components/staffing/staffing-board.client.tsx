@@ -66,8 +66,8 @@ import {
 } from "@/lib/staffing/staffing";
 import { MAX_SLOT_COMMENT, MAX_TASK, type ShiftSlotValues, shiftSlotValuesSchema } from "@/lib/staffing/schema";
 import { formatDate } from "@/utils/format";
-import { track } from "@/utils/umami";
-import { cn } from "@/utils/utils";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 type BoardEvent = {
   id: string;

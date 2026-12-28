@@ -72,6 +72,10 @@ The theme, the shadcn components and the application shell come from `@bloomper/
 - The shell's texts live in the package under `FgvUi`; `withFgvMessages` adds them wherever messages are loaded
   (`src/i18n/request.ts`, `src/app/layout.tsx`, `changeLocale` in `src/app/provider.client.tsx`), and
   `FgvShellProvider` there hands the shell `changeLocale` and Umami's `track`.
+- What every application does alike is the package's too, never a local copy: `AppProvider` (wrapped in
+  `src/app/provider.client.tsx`), `NavUser`, `LogoutButton`, the About, Support and error pages, `FormValidation`,
+  `DatePicker`, `FileInput`, `SubmitButton`, `PeriodFilter`, and in `server/` Umami, Gravatar and the login-error
+  route. The package's README lists them. Roles, sessions and the GraphQL client are the application's own.
 - Installing needs a token, even locally: `.npmrc` reads `NODE_AUTH_TOKEN` (a token with `read:packages`). CI uses
   `GITHUB_TOKEN`, and the image build gets it as the `npm_token` build secret.
 - Vitest inlines the package (`server.deps.inline`) so the mocks in the setup file reach it.
@@ -351,17 +355,17 @@ which accept "1 200,50" as well as "1200.50"; fill them back with `amountInputVa
 
 ## Consent and visitor statistics
 
-The cookie banner is c15t (`src/components/consent-manager.client.tsx`) in offline mode with only the `necessary`
+The cookie banner is c15t (`@bloomper/fgv-web-ui/shell/consent-manager`) in offline mode with only the `necessary`
 category: it informs, it asks for nothing, since the application sets only strictly necessary cookies and Umami sets
 none. E2E's `loginAs` accepts it after each login.
 
 Umami, self-hosted in `fgv-infra-deploy`, reached server-side at `UMAMI_URL` (`http://umami-server:3000` on the
 shared network). Browsers never talk to it: `src/app/stats/` serves the tracker as `/stats/script.js` and forwards
 `/stats/api/send`. The forwarder passes the browser's IP (`cf-connecting-ip`) and user agent, or every visit looks
-like one visitor from the server. `src/components/umami.tsx` renders nothing unless `UMAMI_URL` and
+like one visitor from the server. `@bloomper/fgv-web-ui/server/umami` renders nothing unless `UMAMI_URL` and
 `UMAMI_WEBSITE_ID` are both set, and sets `data-exclude-search`, so query strings are never sent.
 
-Custom events go through `track()` (`src/utils/umami.ts`), a no-op when the tracker isn't loaded. Umami records the
+Custom events go through `track()` (`@bloomper/fgv-web-ui/shell/track`), a no-op when the tracker isn't loaded. Umami records the
 page path with every event, so don't repeat it. Event data is enum values, counts and booleans only — never names,
 emails, revival or member ids or typed text; Umami cannot remove a single field afterwards. Events: `revival-create`,
 `revival-status` (`from`, `to`), `revival-details-save`, `member-add` (`role`, `capabilities` count),

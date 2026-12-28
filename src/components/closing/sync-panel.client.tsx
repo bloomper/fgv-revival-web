@@ -22,7 +22,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { startSyncAction, syncFinishedAction, syncRunAction } from "@/app/(app)/revivals/[id]/closing/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { formatDate, formatInstant } from "@/utils/format";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 type Preview = NonNullable<SyncPreviewQuery["syncPreview"]>;
 
@@ -34,7 +34,8 @@ export const SYNC_POLL_MS = 2000;
  * performances on Spexipedia's page and the payment request.
  */
 export function plannedOperations(
-  preview: Pick<Preview, "participants" | "spexregisterRevivalExists" | "payment"> & Partial<Pick<Preview, "performances">>
+  preview: Pick<Preview, "participants" | "spexregisterRevivalExists" | "payment"> &
+    Partial<Pick<Preview, "performances">>
 ): number {
   return (
     preview.participants.reduce(

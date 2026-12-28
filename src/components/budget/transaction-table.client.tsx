@@ -45,7 +45,7 @@ import { cancelTransactionAction, setReimbursedAction } from "@/app/(app)/reviva
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { RECEIPT_ACCEPT } from "@/lib/budget/schema";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 export type TransactionRow = EditableTransaction & {
   budgetLine?: { id: string; description: string; removed?: boolean } | null;

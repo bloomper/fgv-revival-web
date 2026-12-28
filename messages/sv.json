@@ -8,8 +8,6 @@
   },
   "Common": {
     "login": "Logga in",
-    "logout": "Logga ut",
-    "loggedOut": "Du är utloggad",
     "save": "Spara",
     "cancel": "Avbryt",
     "add": "Lägg till",
@@ -18,12 +16,9 @@
     "edit": "Redigera",
     "close": "Stäng",
     "reload": "Ladda om",
-    "chooseFile": "Välj fil…",
-    "noFileChosen": "Ingen fil vald",
     "confirm": "Bekräfta",
     "loading": "Laddar…",
     "saved": "Sparat",
-    "myFgvAccount": "Mitt FGV-konto",
     "search": "Sök",
     "selected": "{count, plural, =1 {# vald} other {# valda}}",
     "reset": "Återställ",
@@ -38,23 +33,7 @@
     "lastPage": "Sista sidan",
     "clearSearch": "Rensa sökningen",
     "datePlaceholder": "ÅÅÅÅ-MM-DD",
-    "pickDate": "Välj datum",
-    "validation": {
-      "valueMissing": "Fyll i det här fältet.",
-      "selectMissing": "Välj ett alternativ.",
-      "checkboxMissing": "Kryssa i den här rutan för att fortsätta.",
-      "fileMissing": "Välj en fil.",
-      "email": "Ange en giltig e-postadress.",
-      "url": "Ange en giltig webbadress.",
-      "number": "Ange ett tal.",
-      "format": "Ange ett värde i rätt format.",
-      "patternWithHint": "Ange ett värde i rätt format: {hint}",
-      "tooShort": "Ange minst {min} tecken.",
-      "tooLong": "Ange högst {max} tecken.",
-      "rangeUnderflow": "Värdet måste vara minst {min}.",
-      "rangeOverflow": "Värdet får vara högst {max}.",
-      "step": "Ange ett giltigt värde."
-    }
+    "pickDate": "Välj datum"
   },
   "Nav": {
     "home": "Hem",
@@ -417,19 +396,11 @@
   "About": {
     "title": "Om",
     "heading": "Om Nyuppsättning",
-    "description": "Nyuppsättning tillhandahålls av FGV som stöd för direktioner som sätter upp ett Chalmersspex igen, från förslag till arkivering.",
-    "behindTheScenes": "Bakom kulisserna",
-    "feedback": "Tyck till",
-    "feedbackDescription": "Vi värdesätter dina åsikter. Har du förslag på förbättringar eller har du hittat en bugg? Hör gärna av dig på {email}.",
-    "feedbackAction": "Skicka ett e-postmeddelande"
+    "description": "Nyuppsättning tillhandahålls av FGV som stöd för direktioner som sätter upp ett Chalmersspex igen, från förslag till arkivering."
   },
   "Support": {
     "title": "Support",
-    "heading": "Hur kan vi hjälpa till?",
-    "description": "Har du hittat ett tekniskt fel, har problem med att logga in eller saknar du åtkomst till en nyuppsättning? Vi hjälper dig gärna att reda ut det.",
-    "contact": "Kontakta supporten",
-    "contactDescription": "Beskriv ditt problem så tydligt som möjligt. Hör av dig till oss på {email}.",
-    "contactAction": "Skicka ett supportärende"
+    "description": "Har du hittat ett tekniskt fel, har problem med att logga in eller saknar du åtkomst till en nyuppsättning? Vi hjälper dig gärna att reda ut det."
   },
   "CommandPalette": {
     "title": "Kommandopalett",

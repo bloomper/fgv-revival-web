@@ -22,7 +22,7 @@ import {
 } from "@/app/(app)/revivals/[id]/mailings/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import type { AudienceValues } from "@/lib/mailing/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * The confirmation before a draft goes out: how many it reaches now and who has no address, from the same

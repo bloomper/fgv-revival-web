@@ -37,7 +37,7 @@ import {
   MAX_LOCATION_NOTE,
   MAX_MATERIAL_COMMENT,
 } from "@/lib/material/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /** A material an item may link to. */
 export type MaterialOption = { id: string; title: string; url: string; removed: boolean };

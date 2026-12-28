@@ -29,7 +29,7 @@ import {
   MAX_SUBJECT,
 } from "@/lib/mailing/schema";
 import { formatDate } from "@/utils/format";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type Preview = { displayName: string; hasAddress: boolean }[];
 

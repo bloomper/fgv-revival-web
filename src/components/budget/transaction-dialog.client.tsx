@@ -19,7 +19,7 @@ import {
   SheetTitle,
 } from "@bloomper/fgv-web-ui/ui/sheet";
 import { DateInput } from "@/components/date-input.client";
-import { FileInput } from "@/components/file-input.client";
+import { FileInput } from "@bloomper/fgv-web-ui/shell/file-input";
 import { OwnerField, type OwnerMember } from "@/components/owner/owner-field.client";
 import { catalogName } from "@/components/catalog/catalog";
 import { type BudgetCategoryValue, CategorySelect } from "@/components/budget/budget-labels";
@@ -35,7 +35,7 @@ import {
   type TransactionValues,
   transactionValuesSchema,
 } from "@/lib/budget/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type BudgetLineOption = { id: string; description: string; category: { id: string } };
 

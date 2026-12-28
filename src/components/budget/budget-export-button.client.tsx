@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { FileSpreadsheet } from "lucide-react";
 import { buttonVariants } from "@bloomper/fgv-web-ui/ui/button";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Downloads the budget as an Excel workbook through the route handler, which adds the token.

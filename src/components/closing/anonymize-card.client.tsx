@@ -21,7 +21,7 @@ import { anonymizeRevivalAction } from "@/app/(app)/revivals/[id]/closing/action
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { confirmsRevival } from "@/lib/closing/schema";
 import { formatDate, formatInstant } from "@/utils/format";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 const REMOVED = ["participants", "pending", "dietary", "staffing", "owners", "meetings", "login"] as const;
 const KEPT = ["guide", "log", "checklists", "events", "budget", "materials", "sync"] as const;

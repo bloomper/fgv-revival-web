@@ -12,7 +12,7 @@ import { describedBy, FieldErrorText, TOUCH_FIELD } from "@/components/participa
 import { createReferralAction } from "@/app/(app)/revivals/[id]/me/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { type ReferralValues, referralValuesSchema } from "@/lib/participant/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 const EMPTY: ReferralValues = { name: "", contact: "", comment: "" };
 

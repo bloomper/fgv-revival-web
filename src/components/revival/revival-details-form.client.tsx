@@ -13,7 +13,7 @@ import { DateInput } from "@/components/date-input.client";
 import { updateDetailsAction } from "@/app/(app)/revivals/[id]/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { MAX_SHOWS, MAX_VENUE, revivalDetailsSchema, type RevivalDetailsValues } from "@/lib/revival/schema";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 function dayAfter(date: string): string {
   const next = new Date(`${date}T00:00:00Z`);

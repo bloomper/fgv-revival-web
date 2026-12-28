@@ -16,7 +16,7 @@ import { ChecklistItemText } from "@/components/checklist/checklist-item-text";
 import { setChecklistItemStateAction } from "@/app/(app)/revivals/[id]/checklists/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 /**
  * One checklist item: a done box, its text, owner, deadline, comment and links. Controls only for those who may write;

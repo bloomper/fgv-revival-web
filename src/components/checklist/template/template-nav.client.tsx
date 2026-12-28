@@ -18,7 +18,7 @@ import { ShowRetiredSwitch } from "@/components/show-retired-switch.client";
 import { createTemplateAction } from "@/app/(app)/admin/checklist-templates/actions.server";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { MAX_TEMPLATE_NAME } from "@/lib/checklist/schema";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 import { PageHeader } from "@bloomper/fgv-web-ui/shell/page-header";
 
 type Template = ChecklistTemplatesQuery["checklistTemplates"][number];

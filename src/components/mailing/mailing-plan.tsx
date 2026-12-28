@@ -7,7 +7,7 @@ import { pickText } from "@/components/guide/localized";
 import { AudienceText, MailingStatusBadge } from "@/components/mailing/mailing-labels";
 import type { MailingAudienceKind, MailingStatus } from "@/gql/graphql";
 import { formatDate } from "@/utils/format";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 export type PlanEntry = {
   template: { id: string; name: { sv: string; en?: string | null }; audience: MailingAudienceKind };
