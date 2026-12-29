@@ -119,6 +119,8 @@ describe("revival.server", () => {
     runMutation.mockResolvedValue(undefined);
     await deleteRevival("id-1", 3);
     expect(runMutation).toHaveBeenCalledTimes(1);
-    expect(runMutation.mock.calls[0][1]).toEqual({ id: "id-1", version: 3 });
+    expect(runMutation.mock.calls[0][1]).toEqual({ id: "id-1", version: 3, purge: false });
+    await deleteRevival("id-1", 3, true);
+    expect(runMutation.mock.calls[1][1]).toEqual({ id: "id-1", version: 3, purge: true });
   });
 });

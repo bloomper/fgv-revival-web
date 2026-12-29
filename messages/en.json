@@ -173,6 +173,8 @@
     "deleteSelected": "Delete ({count})",
     "deleteTitle": "{count, plural, one {Delete the revival?} other {Delete # revivals?}}",
     "deleteDescription": "{titles} will be deleted with everything that belongs to it: members, decision log, meetings, checklists and suggestions. This cannot be undone.",
+    "deletePurge": "Also delete all history",
+    "deletePurgeDescription": "Also removes the change history, where names written as free text otherwise remain. This cannot be undone.",
     "deleted": "{count, plural, one {The revival was deleted} other {# revivals were deleted}}",
     "selectAll": "Select all",
     "selectRow": "Select {title}"
@@ -619,7 +621,7 @@
     "nextChapter": "Next chapter",
     "noChapters": "The guide has no chapters yet.",
     "chapterContents": "{sections, plural, =0 {} one {# section · } other {# sections · }}{items, plural, one {# item} other {# items}}",
-    "startPage": "The guide's start page",
+    "startPage": "The guide's home page",
     "chapterImpact": "{revivals, plural, =0 {no revival has a checklist for the chapter} one {# revival loses its checklist, with {items} items of which {done} done} other {# revivals lose their checklists, with {items} items of which {done} done}}",
     "latest": "latest",
     "tab": {
@@ -1898,7 +1900,7 @@
     "addHost": "Add",
     "removeHost": "Remove {host}",
     "hostsHelp": "At most {max}. Press Enter or a comma after each; a pasted link gives its host.",
-    "homeUrl": "Start page (optional)",
+    "homeUrl": "Home page (optional)",
     "noHosts": "No hosts, so no links are recognised as it."
   },
   "Closing": {
@@ -2130,12 +2132,12 @@
   },
   "News": {
     "title": "News",
-    "description": "News shown on the start page to everyone with access, from the first day up to and including the last. Without a first day, a piece is a draft.",
+    "description": "News shown on the home page to everyone with access, from the first day up to and including the last. Without a first day, a piece is a draft.",
     "latest": "Latest news",
     "none": "No news right now.",
     "create": "New piece of news",
     "editTitle": "Edit news",
-    "dialogDescription": "The subject and text are shown on the start page between the days you choose.",
+    "dialogDescription": "The subject and text are shown on the home page between the days you choose.",
     "subject": "Subject",
     "text": "Text",
     "textHint": "Plain text. Line breaks and links show as written.",
@@ -2154,9 +2156,9 @@
     "rowMenu": "Menu for {subject}",
     "actions": "Actions",
     "empty": "No news yet.",
-    "emptyHint": "Write a piece and it shows on the start page.",
+    "emptyHint": "Write a piece and it shows on the home page.",
     "deleteTitle": "Delete “{subject}”?",
-    "deleteDescription": "The piece leaves the start page for good. Its history is kept.",
+    "deleteDescription": "The piece leaves the home page for good. Its history is kept.",
     "deleted": "The news was deleted"
   },
   "Library": {

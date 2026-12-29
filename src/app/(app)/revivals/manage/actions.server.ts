@@ -57,9 +57,12 @@ export async function updateRevivalAction(input: {
 }
 
 /**
- * Deletes the revivals one by one and stops at the first refusal, which it reports.
+ * Deletes the revivals one by one, with `purge` their history too, and stops at the first refusal, which it reports.
  */
-export async function deleteRevivalsAction(revivals: { id: string; version: number }[]): Promise<
+export async function deleteRevivalsAction(
+  revivals: { id: string; version: number }[],
+  purge = false
+): Promise<
   ActionResult<{
     deleted: number;
   }>
@@ -70,7 +73,7 @@ export async function deleteRevivalsAction(revivals: { id: string; version: numb
 
       try {
         for (const revival of revivals) {
-          await deleteRevival(revival.id, revival.version);
+          await deleteRevival(revival.id, revival.version, purge);
           deleted++;
         }
       } finally {

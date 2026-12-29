@@ -173,6 +173,8 @@
     "deleteSelected": "Radera ({count})",
     "deleteTitle": "{count, plural, one {Radera nyuppsättningen?} other {Radera # nyuppsättningar?}}",
     "deleteDescription": "{titles} raderas med allt som hör till: medlemmar, beslutslogg, möten, checklistor och förslag. Det går inte att ångra.",
+    "deletePurge": "Radera även all historik",
+    "deletePurgeDescription": "Tar även bort ändringshistoriken, där namn som skrivits i fritext annars finns kvar. Detta kan inte ångras.",
     "deleted": "{count, plural, one {Nyuppsättningen raderades} other {# nyuppsättningar raderades}}",
     "selectAll": "Markera alla",
     "selectRow": "Markera {title}"
