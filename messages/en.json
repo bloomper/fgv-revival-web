@@ -173,6 +173,8 @@
     "deleteSelected": "Delete ({count})",
     "deleteTitle": "{count, plural, one {Delete the revival?} other {Delete # revivals?}}",
     "deleteDescription": "{titles} will be deleted with everything that belongs to it: members, decision log, meetings, checklists and suggestions. This cannot be undone.",
+    "deletePurge": "Also delete all history",
+    "deletePurgeDescription": "Also removes the change history, where names written as free text otherwise remain. This cannot be undone.",
     "deleted": "{count, plural, one {The revival was deleted} other {# revivals were deleted}}",
     "selectAll": "Select all",
     "selectRow": "Select {title}"

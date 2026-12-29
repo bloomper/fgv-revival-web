@@ -259,7 +259,7 @@ type Documents = {
     "\n    mutation RevivalCreate($input: RevivalCreateInput!) {\n        revivalCreate(input: $input) { ...RevivalSummary }\n    }\n": typeof types.RevivalCreateDocument,
     "\n    mutation RevivalUpdate($input: RevivalUpdateInput!) {\n        revivalUpdate(input: $input) { ...RevivalDetail }\n    }\n": typeof types.RevivalUpdateDocument,
     "\n    mutation RevivalStatusChange($input: RevivalStatusChangeInput!) {\n        revivalStatusChange(input: $input) { ...RevivalSummary }\n    }\n": typeof types.RevivalStatusChangeDocument,
-    "\n    mutation RevivalDelete($id: ID!, $version: Int!) {\n        revivalDelete(id: $id, version: $version)\n    }\n": typeof types.RevivalDeleteDocument,
+    "\n    mutation RevivalDelete($id: ID!, $version: Int!, $purge: Boolean!) {\n        revivalDelete(id: $id, version: $version, purge: $purge)\n    }\n": typeof types.RevivalDeleteDocument,
     "\n    query ApplicationSettings {\n        applicationSettings { terms { sv en } defaultParticipationFee version }\n    }\n": typeof types.ApplicationSettingsDocument,
     "\n    mutation ApplicationSettingsUpdate($version: Int!, $input: ApplicationSettingsInput!) {\n        applicationSettingsUpdate(version: $version, input: $input) { version }\n    }\n": typeof types.ApplicationSettingsUpdateDocument,
     "\n    query SpexCalendarDates {\n        spexCalendarDates { id date label version }\n    }\n": typeof types.SpexCalendarDatesDocument,
@@ -528,7 +528,7 @@ const documents: Documents = {
     "\n    mutation RevivalCreate($input: RevivalCreateInput!) {\n        revivalCreate(input: $input) { ...RevivalSummary }\n    }\n": types.RevivalCreateDocument,
     "\n    mutation RevivalUpdate($input: RevivalUpdateInput!) {\n        revivalUpdate(input: $input) { ...RevivalDetail }\n    }\n": types.RevivalUpdateDocument,
     "\n    mutation RevivalStatusChange($input: RevivalStatusChangeInput!) {\n        revivalStatusChange(input: $input) { ...RevivalSummary }\n    }\n": types.RevivalStatusChangeDocument,
-    "\n    mutation RevivalDelete($id: ID!, $version: Int!) {\n        revivalDelete(id: $id, version: $version)\n    }\n": types.RevivalDeleteDocument,
+    "\n    mutation RevivalDelete($id: ID!, $version: Int!, $purge: Boolean!) {\n        revivalDelete(id: $id, version: $version, purge: $purge)\n    }\n": types.RevivalDeleteDocument,
     "\n    query ApplicationSettings {\n        applicationSettings { terms { sv en } defaultParticipationFee version }\n    }\n": types.ApplicationSettingsDocument,
     "\n    mutation ApplicationSettingsUpdate($version: Int!, $input: ApplicationSettingsInput!) {\n        applicationSettingsUpdate(version: $version, input: $input) { version }\n    }\n": types.ApplicationSettingsUpdateDocument,
     "\n    query SpexCalendarDates {\n        spexCalendarDates { id date label version }\n    }\n": types.SpexCalendarDatesDocument,
@@ -1549,7 +1549,7 @@ export function graphql(source: "\n    mutation RevivalStatusChange($input: Revi
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    mutation RevivalDelete($id: ID!, $version: Int!) {\n        revivalDelete(id: $id, version: $version)\n    }\n"): (typeof documents)["\n    mutation RevivalDelete($id: ID!, $version: Int!) {\n        revivalDelete(id: $id, version: $version)\n    }\n"];
+export function graphql(source: "\n    mutation RevivalDelete($id: ID!, $version: Int!, $purge: Boolean!) {\n        revivalDelete(id: $id, version: $version, purge: $purge)\n    }\n"): (typeof documents)["\n    mutation RevivalDelete($id: ID!, $version: Int!, $purge: Boolean!) {\n        revivalDelete(id: $id, version: $version, purge: $purge)\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -9,6 +9,7 @@ import type { RevivalSummaryFragment } from "@/gql/graphql";
 import { DataTable, type DataTableColumnDef, selectColumn, SortableHeader } from "@/components/data-table.client";
 import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
+import { Checkbox } from "@bloomper/fgv-web-ui/ui/checkbox";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -174,8 +175,14 @@ export function RevivalAdminTable({ revivals, actions }: { revivals: Revival[]; 
   const [selected, setSelected] = useState<Revival[]>([]);
   const [editing, setEditing] = useState<Revival | null>(null);
   const [deleting, setDeleting] = useState<Revival[]>([]);
+  const [purge, setPurge] = useState(false);
   const [pending, startTransition] = useTransition();
-  const columns = useColumns(setEditing, setDeleting);
+  // Deleting the history too is chosen anew each time
+  const startDeleting = (revivals: Revival[]) => {
+    setPurge(false);
+    setDeleting(revivals);
+  };
+  const columns = useColumns(setEditing, startDeleting);
   const deletable = selected.filter((revival) => revival.permissions.canDelete);
 
   return (
@@ -196,7 +203,7 @@ export function RevivalAdminTable({ revivals, actions }: { revivals: Revival[]; 
                 variant="destructive"
                 size="sm"
                 className="h-8"
-                onClick={() => setDeleting(deletable)}
+                onClick={() => startDeleting(deletable)}
               >
                 {t("Admin.deleteSelected", { count: deletable.length })}
               </Button>
@@ -224,6 +231,29 @@ export function RevivalAdminTable({ revivals, actions }: { revivals: Revival[]; 
               {t("Admin.deleteDescription", { titles: deleting.map((revival) => revival.title).join(", ") })}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <div className="flex items-start gap-2">
+            <Checkbox
+              id="revival-delete-purge"
+              checked={purge}
+              onCheckedChange={(checked) => setPurge(checked)}
+              disabled={pending}
+              aria-describedby="revival-delete-purge-description"
+            />
+            <div className="grid gap-1">
+              <label
+                htmlFor="revival-delete-purge"
+                className="text-sm leading-none font-medium"
+              >
+                {t("Admin.deletePurge")}
+              </label>
+              <p
+                id="revival-delete-purge-description"
+                className="text-muted-foreground text-sm"
+              >
+                {t("Admin.deletePurgeDescription")}
+              </p>
+            </div>
+          </div>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("Common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
@@ -235,7 +265,8 @@ export function RevivalAdminTable({ revivals, actions }: { revivals: Revival[]; 
                     deleting.map((revival) => ({
                       id: revival.id,
                       version: revival.version,
-                    }))
+                    })),
+                    purge
                   );
 
                   if (feedback(result, t("Admin.deleted", { count: deleting.length }))) {

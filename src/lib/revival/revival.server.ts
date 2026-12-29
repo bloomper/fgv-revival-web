@@ -120,8 +120,8 @@ const RevivalStatusChangeMutation = graphql(`
 `);
 
 const RevivalDeleteMutation = graphql(`
-    mutation RevivalDelete($id: ID!, $version: Int!) {
-        revivalDelete(id: $id, version: $version)
+    mutation RevivalDelete($id: ID!, $version: Int!, $purge: Boolean!) {
+        revivalDelete(id: $id, version: $version, purge: $purge)
     }
 `);
 
@@ -164,6 +164,9 @@ export async function changeStatus(input: RevivalStatusChangeInput): Promise<Rev
   return (await runMutation(RevivalStatusChangeMutation, { input }))?.revivalStatusChange;
 }
 
-export async function deleteRevival(id: string, version: number): Promise<void> {
-  await runMutation(RevivalDeleteMutation, { id, version });
+/**
+ * Deletes a revival, and with `purge` its history too.
+ */
+export async function deleteRevival(id: string, version: number, purge = false): Promise<void> {
+  await runMutation(RevivalDeleteMutation, { id, version, purge });
 }

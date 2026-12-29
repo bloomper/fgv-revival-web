@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { RevivalAdminTable } from "@/components/revival/revival-admin-table.client";
+import { deleteRevivalsAction } from "@/app/(app)/revivals/manage/actions.server";
 import { revivalDetail } from "@/components/revival/__tests__/fixtures";
 
 const push = vi.fn();
@@ -90,5 +91,32 @@ describe("RevivalAdminTable", () => {
     );
 
     expect(screen.getByRole("button", { name: "Ny" })).toBeInTheDocument();
+  });
+
+  it("deletes the history too only when asked, and asks anew each time", async () => {
+    vi.mocked(deleteRevivalsAction).mockResolvedValue({ ok: false, message: "Fel" } as never);
+    render(
+      <RevivalAdminTable
+        revivals={revivals.map((revival) => ({ ...revival, permissions: { ...permissions, canDelete: true } }))}
+      />
+    );
+    fireEvent.click(screen.getByRole("checkbox", { name: /Admin.selectRow.*Nobel 2030/ }));
+
+    const open = () => fireEvent.click(screen.getByRole("button", { name: /Admin.deleteSelected/ }));
+    const purge = () => screen.getByRole("checkbox", { name: "Admin.deletePurge" });
+
+    open();
+    expect(purge()).not.toBeChecked();
+    fireEvent.click(purge());
+    fireEvent.click(screen.getByRole("button", { name: "Admin.delete" }));
+    await waitFor(() => expect(deleteRevivalsAction).toHaveBeenLastCalledWith([expect.objectContaining({ id: "2" })], true));
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "Common.cancel" })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: "Common.cancel" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
+    open();
+    expect(purge()).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Admin.delete" }));
+    await waitFor(() => expect(deleteRevivalsAction).toHaveBeenLastCalledWith([expect.objectContaining({ id: "2" })], false));
   });
 });
